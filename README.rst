@@ -1,6 +1,24 @@
 Description
 ===========
 
+|pypi-version| |python-versions| |ci-status| |license|
+
+.. |pypi-version| image:: https://img.shields.io/pypi/v/httpnet
+   :alt: Latest PyPI release
+   :target: https://pypi.org/project/httpnet/
+
+.. |python-versions| image:: https://img.shields.io/pypi/pyversions/httpnet
+   :alt: Supported Python versions
+   :target: https://pypi.org/project/httpnet/
+
+.. |ci-status| image:: https://github.com/eseifert/httpnet/actions/workflows/ci.yml/badge.svg?branch=master
+   :alt: CI status on master
+   :target: https://github.com/eseifert/httpnet/actions/workflows/ci.yml
+
+.. |license| image:: https://img.shields.io/github/license/eseifert/httpnet
+   :alt: MIT license
+   :target: https://github.com/eseifert/httpnet/blob/master/LICENSE.txt
+
 This package provides an unofficial Python client for the
 `Partner API <https://www.http.net/docs/api/>`__ of http.net Internet GmbH.
 So far, ``v1`` of the API (the only existing version) is supported. The same
