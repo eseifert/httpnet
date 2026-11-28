@@ -7,7 +7,7 @@ from collections.abc import Iterator, Mapping, MutableMapping
 from datetime import datetime
 from enum import Enum
 from types import UnionType
-from typing import Any, ClassVar, Generic, TypeAlias, TypeVar, Union, get_args, get_origin
+from typing import Any, ClassVar, Generic, Self, TypeAlias, TypeVar, Union, get_args, get_origin
 
 import dateutil.parser
 import requests
@@ -220,7 +220,7 @@ class Element(metaclass=ElementMeta):
         return fields
 
     @classmethod
-    def from_json(cls, data: JsonObject):
+    def from_json(cls, data: JsonObject) -> Self:
         """
         Creates an element from the JSON data structure of the API. Field names
         are converted from ``camelCase`` to ``snake_case``, values are

@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Any
+from typing import Any, assert_type
 
 import pytest
 
@@ -78,6 +78,7 @@ class TestElement:
 
     def test_from_json_round_trip(self) -> None:
         widget = Widget.from_json({'id': '1', 'name': 'gadget', 'created': '2026-01-02T03:04:05'})
+        assert_type(widget, Widget)
         assert widget.id == '1'
         assert widget.created == datetime(2026, 1, 2, 3, 4, 5)
 

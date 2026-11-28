@@ -2,7 +2,7 @@
 Tests based on the example payloads of the API documentation, cf. `apidata`.
 """
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import apidata
 import pytest
@@ -69,8 +69,9 @@ class TestDocumentedObjects:
             DomainContactType.OWNER, DomainContactType.ADMIN,
             DomainContactType.TECH, DomainContactType.ZONE,
         ]
-        assert [n.name for n in domain.nameservers] == ['ns.example.net', 'ns.example.com']
-        assert domain.nameservers[1].ips == ['192.0.2.1', '2001:db8:3fe:1001:7777:772e:2:85']
+        nameservers = list(domain.nameservers)
+        assert [n.name for n in nameservers] == ['ns.example.net', 'ns.example.com']
+        assert nameservers[1].ips == ['192.0.2.1', '2001:db8:3fe:1001:7777:772e:2:85']
         assert domain.create_date == datetime(2014, 1, 1)
 
     def test_domain_without_scheduled_deletion(self) -> None:
@@ -84,14 +85,16 @@ class TestDocumentedObjects:
         job = Job.from_json(apidata.JOB)
         assert job.id == '150223248499677'
         assert job.display_name == 'example.org'
-        assert job.execution_date == datetime(2015, 2, 23, 17, 39, 23, tzinfo=timezone.utc)
+        assert job.execution_date == datetime(2015, 2, 23, 17, 39, 23, tzinfo=UTC)
 
     def test_zone_config(self) -> None:
         zone_config = ZoneConfig.from_json(apidata.ZONE_CONFIG)
         assert zone_config.name == 'example.com'
         assert zone_config.type is ZoneConfigType.NATIVE
-        assert zone_config.soa_values.refresh == 86400
-        assert zone_config.soa_values.negative_ttl == 3600
+        soa_values = zone_config.soa_values
+        assert soa_values is not None
+        assert soa_values.refresh == 86400
+        assert soa_values.negative_ttl == 3600
         assert zone_config.template_values is None
         assert zone_config.zone_transfer_whitelist == []
 
