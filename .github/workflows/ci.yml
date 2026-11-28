@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: true
+
 jobs:
   tests:
     name: Tests (Python ${{ matrix.python-version }})
@@ -30,3 +34,19 @@ jobs:
 
       - name: Run tests
         run: uv run --locked pytest
+
+  workflow-security:
+    name: Audit workflows with zizmor
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: '0.13.6'
+          enable-cache: false
+
+      - name: Run zizmor
+        run: uvx zizmor==1.33.1 --offline --strict-collection --pedantic --format=github .
