@@ -105,6 +105,11 @@ development environment and run the checks:
     uv run ruff format  # format
     uv run ty check     # type check
 
+If you use pre-commit, run ``pre-commit install`` to enable Ruff linting, ty
+type checking, and zizmor audits for changed GitHub Actions workflows. The
+Ruff and ty hooks use the versions in ``uv.lock``. CI also runs the zizmor
+audit.
+
 To build the documentation:
 
 .. code::

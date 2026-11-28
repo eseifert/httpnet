@@ -1,0 +1,22 @@
+repos:
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8 # v1.33.1
+    hooks:
+      - id: zizmor
+        args: [--offline, --strict-collection, --pedantic, --no-progress]
+
+  - repo: local
+    hooks:
+      - id: ruff
+        name: Ruff lint
+        entry: uv run --locked ruff check
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: ty
+        name: ty type check
+        entry: uv run --locked ty check
+        language: system
+        pass_filenames: false
+        always_run: true
