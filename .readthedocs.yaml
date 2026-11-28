@@ -5,16 +5,17 @@ build:
   os: ubuntu-24.04
   tools:
     python: "3.13"
-  jobs:
-    install:
-      - pip install --upgrade uv
-      - uv sync --no-default-groups --group docs --locked
-    build:
-      html:
-        - uv run sphinx-build --builder html --fail-on-warning docs $READTHEDOCS_OUTPUT/html
+
+python:
+  install:
+    - method: uv
+      command: sync
+      groups:
+        - docs
 
 sphinx:
   configuration: docs/conf.py
+  fail_on_warning: true
 
 formats:
   - pdf
