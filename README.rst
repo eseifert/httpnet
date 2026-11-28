@@ -93,7 +93,8 @@ to discuss what you would like to change.
 
 Please make sure to update tests as appropriate.
 
-The project is developed with `uv <https://docs.astral.sh/uv/>`__. To set up a
+The project is developed with `uv <https://docs.astral.sh/uv/>`__. The development
+and documentation dependencies require Python 3.11.5 or newer. To set up a
 development environment and run the checks:
 
 .. code::

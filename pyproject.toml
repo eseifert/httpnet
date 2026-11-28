@@ -45,8 +45,13 @@ dev = [
 ]
 docs = [
     "furo>=2024.8.6",
+    "soupsieve>=4.0.1",
     "sphinx>=8.0",
 ]
+
+[tool.uv.dependency-groups]
+# Patched Soup Sieve releases require Python 3.11.5 or newer.
+docs = { requires-python = ">=3.11.5" }
 
 [tool.hatch.build.targets.wheel]
 packages = ["httpnet"]
