@@ -11,7 +11,7 @@ Install the package
 -------------------
 
 Create a directory for this tutorial, set up a virtual environment and install
-``httpnet``:
+``httpnet`` from PyPI:
 
 .. code-block:: console
 
@@ -19,7 +19,7 @@ Create a directory for this tutorial, set up a virtual environment and install
     $ cd httpnet-tutorial
     $ python -m venv .venv
     $ source .venv/bin/activate
-    $ pip install git+https://github.com/eseifert/httpnet.git
+    $ pip install httpnet
 
 Check that the package can be imported:
 

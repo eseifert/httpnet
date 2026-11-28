@@ -28,18 +28,18 @@ documentation
 Installation
 ============
 
-``httpnet`` requires Python 3.11 or newer. Use the package manager
-`pip <https://pip.pypa.io/en/stable/>`__ to install it:
+``httpnet`` requires Python 3.11 or newer. Install it from
+`PyPI <https://pypi.org/project/httpnet/>`__ with pip:
 
 .. code::
 
-    pip install git+https://github.com/eseifert/httpnet.git
+    pip install httpnet
 
 or add it to a project managed by `uv <https://docs.astral.sh/uv/>`__:
 
 .. code::
 
-    uv add git+https://github.com/eseifert/httpnet.git
+    uv add httpnet
 
 
 Usage

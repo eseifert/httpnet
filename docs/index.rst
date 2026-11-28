@@ -36,17 +36,18 @@ parts, each of which serves a different need.
 Installation
 ------------
 
-``httpnet`` requires Python 3.11 or newer:
+``httpnet`` requires Python 3.11 or newer. Install it from
+`PyPI <https://pypi.org/project/httpnet/>`__ with pip:
 
 .. code-block:: console
 
-    $ pip install git+https://github.com/eseifert/httpnet.git
+    $ pip install httpnet
 
 Using `uv <https://docs.astral.sh/uv/>`__:
 
 .. code-block:: console
 
-    $ uv add git+https://github.com/eseifert/httpnet.git
+    $ uv add httpnet
 
 License
 -------
