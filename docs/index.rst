@@ -36,7 +36,7 @@ parts, each of which serves a different need.
 Installation
 ------------
 
-``httpnet`` requires Python 3.10 or newer:
+``httpnet`` requires Python 3.11 or newer:
 
 .. code-block:: console
 

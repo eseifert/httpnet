@@ -28,7 +28,7 @@ documentation
 Installation
 ============
 
-``httpnet`` requires Python 3.10 or newer. Use the package manager
+``httpnet`` requires Python 3.11 or newer. Use the package manager
 `pip <https://pip.pypa.io/en/stable/>`__ to install it:
 
 .. code::
