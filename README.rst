@@ -112,6 +112,10 @@ To build the documentation:
     uv run sphinx-build --builder html --fail-on-warning docs docs/_build/html
 
 
+See the `release guide <https://github.com/eseifert/httpnet/blob/master/RELEASING.rst>`__
+for PyPI publishing instructions.
+
+
 License
 =======
 
